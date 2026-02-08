@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Picked - Curated Home Essentials</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warm-cream: #F5EBE0;
+            --soft-terracotta: #D4A373;
+            --warm-brown: #8B6F47;
+            --deep-brown: #4A3F35;
+            --soft-peach: #F4D9C6;
+            --accent-coral: #E07A5F;
+            --text-dark: #3D3226;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--warm-cream);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 235, 224, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(139, 111, 71, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Text', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-coral);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--warm-brown);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-coral);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-coral);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--warm-cream) 0%, var(--soft-peach) 100%);
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(212, 163, 115, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 163, 115, 0.2);
+            color: var(--warm-brown);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(212, 163, 115, 0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent-coral);
+            font-style: italic;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--warm-brown);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--accent-coral);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(224, 122, 95, 0.25);
+        }
+
+        .cta-button:hover {
+            background: var(--warm-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(139, 111, 71, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .hero-image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .hero-image-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 10px 40px rgba(139, 111, 71, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .hero-image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(139, 111, 71, 0.25);
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image-card:nth-child(1) {
+            transform: translateY(20px);
+        }
+
+        .hero-image-card:nth-child(3) {
+            transform: translateY(-20px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-tag {
+            color: var(--accent-coral);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--warm-brown);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .value-card {
+            background: var(--warm-cream);
+            padding: 3rem 2.5rem;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--soft-terracotta);
+            background: white;
+            box-shadow: 0 20px 50px rgba(139, 111, 71, 0.15);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .value-card h3 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.8rem;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .value-card p {
+            color: var(--warm-brown);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 8rem 0;
+            background: var(--warm-cream);
+        }
+
+        .gallery-intro {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .gallery-intro p {
+            font-size: 1.15rem;
+            color: var(--warm-brown);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(139, 111, 71, 0.15);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 60px rgba(139, 111, 71, 0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(74, 63, 53, 0.9), transparent);
+            padding: 2.5rem;
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-family: 'Crimson Text', serif;
+            color: white;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Privacy Policy Section */
+        .privacy {
+            padding: 8rem 0;
+            background: white;
+        }
+
+        .privacy-content {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            background: var(--warm-cream);
+            padding: 4rem;
+            border-radius: 30px;
+            border: 2px solid rgba(212, 163, 115, 0.2);
+        }
+
+        .privacy-content h3 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2rem;
+            color: var(--deep-brown);
+            margin-top: 3rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        .privacy-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .privacy-content p {
+            color: var(--warm-brown);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .privacy-content ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .privacy-content li {
+            color: var(--warm-brown);
+            line-height: 1.9;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-brown);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h4 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-brand span {
+            color: var(--accent-coral);
+            font-style: italic;
+        }
+
+        .footer-brand p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h5 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-coral);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Home <span>Picked</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Collections</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">✨ Thoughtfully Curated for Your Home</span>
+                <h1>
+                    Discover the <span class="highlight">beauty</span> 
+                    in everyday living
+                </h1>
+                <p class="hero-subtitle">
+                    We handpick the finest home essentials that blend style, comfort, and functionality. 
+                    Every product tells a story worth bringing into your space.
+                </p>
+                <a href="#gallery" class="cta-button">Explore Our Picks</a>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-grid">
+                    <div class="hero-image-card">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&h=500&fit=crop" alt="Cozy living room">
+                    </div>
+                    <div class="hero-image-card">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=500&fit=crop" alt="Home decor">
+                    </div>
+                    <div class="hero-image-card">
+                        <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=500&h=500&fit=crop" alt="Kitchen essentials">
+                    </div>
+                    <div class="hero-image-card">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=500&h=500&fit=crop" alt="Bedroom comfort">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">ABOUT US</div>
+                <h2 class="section-title">What We Stand For</h2>
+                <p class="section-description">
+                    At Home Picked, we believe your home should be a sanctuary filled with pieces 
+                    that bring joy and purpose to your daily life.
+                </p>
+            </div>
+            <div class="about-content">
+                <div class="value-card">
+                    <span class="value-icon">🏡</span>
+                    <h3>Carefully Selected</h3>
+                    <p>
+                        Each item we feature is personally tested and chosen for its quality, design, 
+                        and the value it brings to modern homes. We only share what we'd use ourselves.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🌿</span>
+                    <h3>Sustainable Choices</h3>
+                    <p>
+                        We prioritize eco-friendly products and brands committed to sustainability. 
+                        Beautiful homes shouldn't come at the cost of our planet.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">💫</span>
+                    <h3>Timeless Style</h3>
+                    <p>
+                        Trends fade, but great design endures. We focus on pieces that will remain 
+                        beautiful and functional for years to come.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🤍</span>
+                    <h3>Honest Reviews</h3>
+                    <p>
+                        Our recommendations come from genuine experience and research. We share both 
+                        the highlights and considerations to help you make informed decisions.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">✨</span>
+                    <h3>Accessible Luxury</h3>
+                    <p>
+                        Great design shouldn't be exclusive. We feature products across different 
+                        price points so everyone can elevate their living space.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🎨</span>
+                    <h3>Design Inspiration</h3>
+                    <p>
+                        Beyond products, we share styling tips, room ideas, and creative ways to make 
+                        your house feel like home.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">OUR COLLECTIONS</div>
+                <h2 class="section-title">Best Picks</h2>
+            </div>
+            <div class="gallery-intro">
+                <p>
+                    From cozy textiles to elegant dinnerware, statement furniture to thoughtful storage solutions—
+                    these are the pieces that have captured our hearts and transformed spaces.
+                </p>
+                <p>
+                    We share our favorite finds across different categories, each one chosen for its ability 
+                    to enhance comfort, functionality, and aesthetic appeal in your home.
+                </p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=750&fit=crop" alt="Cozy textiles">
+                    <div class="gallery-overlay">
+                        <h3>Cozy Textiles</h3>
+                        <p>Soft throws, plush pillows, and luxurious linens that invite you to unwind</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600&h=750&fit=crop" alt="Kitchen essentials">
+                    <div class="gallery-overlay">
+                        <h3>Kitchen Essentials</h3>
+                        <p>Beautiful cookware and tools that make meal prep a pleasure</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&h=750&fit=crop" alt="Living room">
+                    <div class="gallery-overlay">
+                        <h3>Living Spaces</h3>
+                        <p>Furniture and decor that create warm, inviting gathering spots</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=750&fit=crop" alt="Bedroom retreat">
+                    <div class="gallery-overlay">
+                        <h3>Bedroom Retreat</h3>
+                        <p>Everything needed to create a restful, rejuvenating sanctuary</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565183928294-7d22f26f79b5?w=600&h=750&fit=crop" alt="Home office">
+                    <div class="gallery-overlay">
+                        <h3>Work & Study</h3>
+                        <p>Functional and stylish pieces for productive home workspaces</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?w=600&h=750&fit=crop" alt="Plants and nature">
+                    <div class="gallery-overlay">
+                        <h3>Natural Elements</h3>
+                        <p>Planters, botanicals, and nature-inspired accents that bring life indoors</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section id="privacy" class="privacy">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">TRANSPARENCY</div>
+                <h2 class="section-title">Privacy Policy</h2>
+                <p class="section-description">
+                    Your privacy matters to us. Here's how we handle your information.
+                </p>
+            </div>
+            <div class="privacy-content">
+                <h3>Information Collection</h3>
+                <p>
+                    Home Picked collects and processes the following types of information:
+                </p>
+                <ul>
+                    <li>Contact information when you subscribe to our newsletter (email address, name)</li>
+                    <li>Browsing data and interaction with our content</li>
+                    <li>Technical information (IP address, browser type, device information)</li>
+                    <li>Cookie data to enhance your browsing experience</li>
+                </ul>
+
+                <h3>How We Use Your Information</h3>
+                <p>
+                    The information we collect is used for the following purposes:
+                </p>
+                <ul>
+                    <li>Sending curated home product recommendations and updates</li>
+                    <li>Improving our content and user experience</li>
+                    <li>Understanding which products and content resonate with our audience</li>
+                    <li>Personalizing your experience on our platform</li>
+                    <li>Complying with legal obligations</li>
+                </ul>
+
+                <h3>Affiliate Disclosure</h3>
+                <p>
+                    Home Picked participates in affiliate programs with various retailers and brands. This means we may earn a commission when you make a purchase through our links, at no additional cost to you. These affiliate relationships do not influence our genuine recommendations—we only feature products we believe in and would recommend to friends and family.
+                </p>
+
+                <h3>Data Protection</h3>
+                <p>
+                    We implement industry-standard security measures to protect your information:
+                </p>
+                <ul>
+                    <li>SSL/TLS encryption for all data transmission</li>
+                    <li>Secure storage with regular backups</li>
+                    <li>Limited access to personal data</li>
+                    <li>Regular security audits and updates</li>
+                </ul>
+
+                <h3>Cookies & Tracking</h3>
+                <p>
+                    Our website uses cookies to enhance your experience and understand how you interact with our content:
+                </p>
+                <ul>
+                    <li>Essential cookies for site functionality</li>
+                    <li>Analytics cookies to understand visitor behavior</li>
+                    <li>Affiliate tracking cookies to ensure proper commission attribution</li>
+                    <li>Preference cookies to remember your settings</li>
+                </ul>
+                <p>
+                    You can manage cookie preferences through your browser settings.
+                </p>
+
+                <h3>Third-Party Services</h3>
+                <p>
+                    We work with trusted third-party services for specific functions:
+                </p>
+                <ul>
+                    <li>Email service providers for newsletter delivery</li>
+                    <li>Analytics platforms (like Google Analytics) to understand site usage</li>
+                    <li>Affiliate networks to track product recommendations</li>
+                    <li>Social media platforms for content sharing</li>
+                </ul>
+                <p>
+                    These services have their own privacy policies, and we encourage you to review them.
+                </p>
+
+                <h3>Your Rights</h3>
+                <p>
+                    You have the following rights regarding your personal data:
+                </p>
+                <ul>
+                    <li>Access your personal information we hold</li>
+                    <li>Request correction of inaccurate data</li>
+                    <li>Request deletion of your data (right to be forgotten)</li>
+                    <li>Opt-out of marketing communications at any time</li>
+                    <li>Object to certain types of data processing</li>
+                    <li>Request a copy of your data in a portable format</li>
+                </ul>
+
+                <h3>Data Retention</h3>
+                <p>
+                    We retain your information only as long as necessary to fulfill the purposes outlined in this policy or as required by law. Newsletter subscribers' data is kept until they unsubscribe. Analytics data is typically retained for up to 26 months.
+                </p>
+
+                <h3>Children's Privacy</h3>
+                <p>
+                    Our services are not directed to individuals under 16 years of age. We do not knowingly collect personal information from children. If you believe we have inadvertently collected such information, please contact us immediately.
+                </p>
+
+                <h3>International Data Transfers</h3>
+                <p>
+                    Your information may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place to protect your data in accordance with applicable privacy laws.
+                </p>
+
+                <h3>Updates to This Policy</h3>
+                <p>
+                    We may update this privacy policy from time to time to reflect changes in our practices or legal requirements. We'll notify subscribers of significant changes via email. The last update was made on February 5, 2026.
+                </p>
+
+                <h3>Contact Us</h3>
+                <p>
+                    If you have questions about this privacy policy or how we handle your data:
+                </p>
+                <ul>
+                    <li>Email: privacy@homepicked.com</li>
+                    <li>We respond to all inquiries within 48 hours</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>Home <span>Picked</span></h4>
+                <p>
+                    Thoughtfully curated home essentials and design inspiration for 
+                    creating spaces you love to live in.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#gallery">Our Collections</a></li>
+                    <li><a href="#">Latest Picks</a></li>
+                    <li><a href="#">Design Tips</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h5>Categories</h5>
+                <ul>
+                    <li><a href="#">Living Room</a></li>
+                    <li><a href="#">Bedroom</a></li>
+                    <li><a href="#">Kitchen & Dining</a></li>
+                    <li><a href="#">Home Office</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h5>Legal</h5>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#">Affiliate Disclosure</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Home Picked. All rights reserved. Made with care for your home.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.value-card, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
